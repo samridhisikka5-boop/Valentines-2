@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Siddharth ❤️</title>
+
+<style>
+/* ===== BASE ===== */
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  transition:background 1s ease;
+}
+
+/* DARK BG FINAL PAGE */
+body.final-bg{
+  background:linear-gradient(135deg,#2b0a0f,#5a0f1a);
+}
+
+/* ===== CARD ===== */
+.card{
+  background:rgba(255,255,255,0.96);
+  padding:28px;
+  border-radius:26px;
+  width:380px;
+  max-width:90%;
+  text-align:center;
+  box-shadow:0 18px 45px rgba(0,0,0,0.25);
+  position:relative;
+  z-index:10; /* always above effects */
+}
+
+.hidden{display:none;}
+
+h2{margin-bottom:12px;}
+p{font-size:16px;line-height:1.6;}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  margin-top:18px;
+  background:#e63946;
+  color:white;
+  transition:0.25s;
+}
+
+button:hover{transform:scale(1.08);}
+
+/* RED DIVIDER CARD */
+.red-card{
+  background:linear-gradient(135deg,#e63946,#ff4d6d);
+  color:white;
+}
+
+/* FINAL CARD */
+.final{
+  background:linear-gradient(135deg,#e63946,#ff4d6d);
+  box-shadow:0 0 60px rgba(255,80,100,0.9);
+}
+
+.valentine-text{
+  font-size:30px;
+  color:white;
+  animation:pulse 2.5s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.06);}
+}
+
+/* ===== FLOATING EMOJIS (BACKGROUND ONLY) ===== */
+.bg-emoji{
+  position:fixed;
+  z-index:0;
+  pointer-events:none;
+  animation:float 7s linear;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-100vh);opacity:0;}
+}
+
+/* ===== SOFT BACKGROUND SPARKLES ===== */
+.sparkle{
+  position:fixed;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:white;
+  opacity:0;
+  z-index:1; /* behind card */
+  animation:sparkleFade 5s ease-in-out forwards,
+           sparkleColor 6s linear infinite;
+}
+
+@keyframes sparkleFade{
+  0%{opacity:0;transform:scale(0.3);}
+  30%{opacity:0.8;}
+  70%{opacity:0.8;}
+  100%{opacity:0;}
+}
+
+@keyframes sparkleColor{
+  0%{background:#e63946;}
+  50%{background:#ff9a9e;}
+  100%{background:white;}
+}
+
+/* ===== CONFETTI ===== */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:-10px;
+  animation:fall 3s linear forwards;
+  z-index:1;
+}
+
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <h2 style="color:#e63946;">Hey ❤️</h2>
+  <p>Dear <b>Siddharth</b> 💕<br>I made this little page just for you.</p>
+  <button onclick="goPage2()">YES 💖</button>
+  <button id="noBtn" onmouseover="moveNo()">NO 😅</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card red-card hidden" id="page2">
+  <h2>Let’s look back once…</h2>
+  <p>how far we have come</p>
+  <button onclick="goPage3()" style="background:white;color:#e63946;">
+    I’m ready 💕
+  </button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card hidden" id="page3">
+  <h2 style="color:#e63946;">Our Journey 🌷</h2>
+  <p id="journeyText"></p>
+  <button id="toPage4" class="hidden" onclick="goPage4()">Continue ❤️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card hidden" id="page4">
+  <h2 style="color:#e63946;">You & Me 🕊️</h2>
+  <p>
+   Siddharth, I love you and you have helped me overcome so many feelings and experiences. Kabhi aisa feel mt krio ki main tujhe sehti hu and you are hard to deal with. Mere liye aisa sochne ka yahi mtlb hoga I still haven't accepted you completely.   ,<br>
+   Over anything else, I choose you. Always.
+  </p>
+  <button onclick="goPage5()">One last thing 💖</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="card final hidden" id="page5" onclick="finalBurst(event)">
+  <h2 class="valentine-text">
+    Happy Valentine’s Day 💋🫶❤️😘
+  </h2>
+</div>
+
+<script>
+/* PAGE ELEMENTS */
+const page1=document.getElementById("page1");
+const page2=document.getElementById("page2");
+const page3=document.getElementById("page3");
+const page4=document.getElementById("page4");
+const page5=document.getElementById("page5");
+const noBtn=document.getElementById("noBtn");
+const journeyText=document.getElementById("journeyText");
+const toPage4=document.getElementById("toPage4");
+
+/* NAVIGATION */
+function goPage2(){page1.classList.add("hidden");page2.classList.remove("hidden");}
+function goPage3(){page2.classList.add("hidden");page3.classList.remove("hidden");typeJourney();}
+function goPage4(){page3.classList.add("hidden");page4.classList.remove("hidden");}
+function goPage5(){
+  page4.classList.add("hidden");
+  page5.classList.remove("hidden");
+  document.body.classList.add("final-bg");
+  confettiBoom();
+}
+
+/* NO BUTTON MOVE */
+function moveNo(){
+  noBtn.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+}
+
+/* JOURNEY TYPEWRITER */
+const journey=` Iss ek saal main hum bahut saare phrases se gye hai. "Ye bhi time pass ke liye baat kr rha hoga" se "Issi ke saath rehna hai" main tere bhi bahut efforts rahe hai. Many a times in beginning I have felt like you would break my trust, take me for granted, dogla hoga but u r so pure from inside that u made me overcome all those thoughts tho unintentionally by you. Aah I still remember, I wouldn't have proposed you if only it was about my sleep and now we both put our sleep as second option just to talk to each other. Inn sbke bich main humein bahut insecurities hui, bahut baar ek dusre ko hurt kia hai aur kayi baar breakup ka mann kia hai and we kept it to ourselves and here we are today. At such a stage jaha ladte time bhi andar hi andar pyaar hota hai, 2-3 hrs baad apne aap akal thikane aa jaati hai and just to resolve the issues, just to stay with each other, humne hamesha ek dusre ki feelings ko apne ego se upar rkha hai.`;
+
+let i=0;
+function typeJourney(){
+  if(i<journey.length){
+    journeyText.innerHTML+=journey[i]=="\n"?"<br>":journey[i];
+    i++;
+    setTimeout(typeJourney,35);
+  }else{
+    toPage4.classList.remove("hidden");
+  }
+}
+
+/* FLOATING BACKGROUND EMOJIS */
+const emojis=["❤️","💓","💋","😘","🫶","💖"];
+setInterval(()=>{
+  const e=document.createElement("div");
+  e.className="bg-emoji";
+  e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.bottom="0";
+  e.style.fontSize="26px";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),7000);
+},900);
+
+/* SOFT BACKGROUND SPARKLES */
+setInterval(()=>{
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),6000);
+},250);
+
+/* CONFETTI */
+function confettiBoom(){
+  for(let i=0;i<60;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=["#fff","#ffd6e0","#ff9a9e"][Math.floor(Math.random()*3)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+/* FINAL TAP EFFECT */
+function finalBurst(e){
+  for(let i=0;i<16;i++){
+    const span=document.createElement("span");
+    span.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    span.style.position="fixed";
+    span.style.left=e.clientX+"px";
+    span.style.top=e.clientY+"px";
+    span.style.fontSize="26px";
+    span.style.transition="1s ease-out";
+    span.style.zIndex=3;
+    document.body.appendChild(span);
+
+    const x=(Math.random()-0.5)*160;
+    const y=(Math.random()-0.5)*160;
+    setTimeout(()=>{
+      span.style.transform=`translate(${x}px,${y}px)`;
+      span.style.opacity=0;
+    },10);
+    setTimeout(()=>span.remove(),1000);
+  }
+}
+</script>
+
+</body>
+</html>
